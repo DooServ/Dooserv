@@ -224,7 +224,7 @@ footer strong{color:var(--on-dark)}
 }
 
 /* Aviso p/ navegador interno do Instagram/TikTok */
-.iab-banner{display:none;background:var(--accent);color:#fff;padding:18px 0}
+.iab-banner{display:none;background:#b34700;color:#fff;padding:20px 0;position:sticky;top:0;z-index:9999;box-shadow:0 4px 18px rgba(0,0,0,.35);border-bottom:4px solid #fff}
 .iab-banner.show{display:block}
 .iab-banner h2{font-size:26px;font-weight:700;text-transform:uppercase}
 .iab-banner p{margin-top:6px;font-size:16px;max-width:720px}
@@ -232,6 +232,10 @@ footer strong{color:var(--on-dark)}
 .iab-actions .btn{min-height:50px;padding:12px 20px;font-size:16px}
 .btn-white{background:#fff;color:#1a1c20}
 .btn-outline-white{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.iab-steps{margin:10px 0 0 20px;font-size:17px;line-height:1.45}
+.iab-steps li{margin:4px 0}
+.download-help{display:block;margin-top:14px;padding:14px 16px;border:2px solid var(--accent);border-radius:14px;background:rgba(255,122,26,.12);font-size:16px;line-height:1.45}
+.download-help strong{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -239,14 +243,32 @@ footer strong{color:var(--on-dark)}
 <!-- Só aparece dentro do Instagram/TikTok/Facebook -->
 <div class="iab-banner" id="iab-banner" role="alert">
   <div class="wrap">
-    <h2>Baixe o app para Android</h2>
-    <p>Você está dentro do Instagram/TikTok. Toque em <strong>Baixar o app</strong> — se o download não começar aqui dentro, abra esta página no navegador pelos três pontinhos e baixe por lá. Ou use agora mesmo, sem baixar:</p>
+    <h2>⚠️ Para baixar, abra no navegador</h2>
+    <p><strong>Você está dentro do Instagram/TikTok</strong> e ele bloqueia o download do aplicativo aqui dentro. Faça assim:</p>
+    <ol class="iab-steps">
+      <li>Toque nos <strong>três pontinhos ⋮</strong> no canto da tela;</li>
+      <li>Escolha <strong>“Abrir no navegador”</strong> (Chrome ou Samsung);</li>
+      <li>Na página aberta no navegador, toque em <strong>“Baixar o app para Android”</strong>.</li>
+    </ol>
     <div class="iab-actions">
-      <a class="btn btn-white" href="baixar.html">Baixar o app para Android</a>
+      <a class="btn btn-white" href="https://wa.me/5547989232980?text=Ol%C3%A1!%20Quero%20receber%20o%20aplicativo%20DooServ%20para%20Android%20e%20testar%20por%2014%20dias%20gr%C3%A1tis." target="_blank" rel="noopener">Pedir o app pelo WhatsApp</a>
       <a class="btn btn-outline-white" href="assets/app/index.html">Usar agora sem baixar</a>
     </div>
   </div>
 </div>
+<script>
+(function(){
+  var ua = navigator.userAgent || '';
+  var ref = document.referrer || '';
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|TikTok|musical_ly|BytedanceWebview|trill|aweme|Snapchat|MicroMessenger/i.test(ua)
+    || /instagram\.com|tiktok\.com|facebook\.com/i.test(ref);
+  if(inApp){
+    var b=document.getElementById('iab-banner');
+    if(b) b.classList.add('show');
+    document.documentElement.classList.add('in-social-app');
+  }
+})();
+</script>
 
 <!-- ================= HERO ================= -->
 <header class="hero">
@@ -266,6 +288,7 @@ footer strong{color:var(--on-dark)}
         </a>
       </div>
       <p class="hero-note"><strong>14 dias para testar.</strong> Você usa com seus serviços de verdade e só paga se fizer sentido para o seu bolso. <a href="#planos" style="text-decoration:underline;text-underline-offset:3px">Ver planos e preços</a> · <a href="assets/app/index.html" style="text-decoration:underline;text-underline-offset:3px">Abrir no navegador</a></p>
+      <p class="download-help"><strong>Está dentro do Instagram ou TikTok?</strong> O download não funciona aqui dentro: toque nos <strong>três pontinhos ⋮</strong> e escolha <strong>“Abrir no navegador”</strong> para baixar — ou <a href="https://wa.me/5547989232980?text=Ol%C3%A1!%20Quero%20receber%20o%20aplicativo%20DooServ%20para%20Android%20e%20testar%20por%2014%20dias%20gr%C3%A1tis." target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px"><strong>peça o app pelo WhatsApp</strong></a>.</p>
       <p class="hero-note">Prefere o aplicativo instalado no Android? <a href="baixar.html" style="text-decoration:underline;text-underline-offset:3px"><strong>Baixe o app direto aqui</strong></a> — arquivo leve, instala em menos de um minuto. Se preferir, também pode <a href="https://wa.me/5547989232980?text=Ol%C3%A1!%20Quero%20receber%20o%20aplicativo%20DooServ%20para%20Android%20e%20testar%20por%2014%20dias%20gr%C3%A1tis." target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">pedir pelo WhatsApp</a>.</p>
     </div>
 
@@ -468,7 +491,7 @@ footer strong{color:var(--on-dark)}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
           Baixar o app para Android
         </a>
-        <p class="install-note"><strong>Download direto e oficial:</strong> o arquivo vem desta página oficial do DooServ. Se o download não começar dentro do Instagram ou do TikTok, abra a página no Chrome ou no navegador Samsung pelos três pontinhos. Também pode <a href="https://wa.me/5547989232980?text=Ol%C3%A1!%20Quero%20receber%20o%20aplicativo%20DooServ%20para%20Android%20e%20testar%20por%2014%20dias%20gr%C3%A1tis." target="_blank" rel="noopener">pedir o app pelo WhatsApp</a>.</p>
+        <p class="download-help"><strong>⚠️ Veio pelo Instagram/TikTok?</strong> Toque nos <strong>três pontinhos ⋮</strong> e abra esta página no navegador (Chrome/Samsung) para o download funcionar. <strong>Download direto e oficial:</strong> o arquivo vem desta página oficial do DooServ. Se o download não começar dentro do Instagram ou do TikTok, abra a página no Chrome ou no navegador Samsung pelos três pontinhos. Também pode <a href="https://wa.me/5547989232980?text=Ol%C3%A1!%20Quero%20receber%20o%20aplicativo%20DooServ%20para%20Android%20e%20testar%20por%2014%20dias%20gr%C3%A1tis." target="_blank" rel="noopener">pedir o app pelo WhatsApp</a>.</p>
         <p class="install-note">Versão 1.1, arquivo leve (menos de 1 MB). Como a instalação é fora da loja nesta fase, o Android pode mostrar um aviso de segurança — é normal; a versão da Play Store está em preparação. Se aparecer “app inválido” ou “não instalado”, apague o arquivo baixado e baixe de novo por esta página: esse aviso costuma ser arquivo incompleto ou uma versão antiga tentando instalar por cima da nova.</p>
       </div>
       <div class="install">
@@ -614,7 +637,7 @@ footer strong{color:var(--on-dark)}
 
 (function(){
   var ua = navigator.userAgent || '';
-  var inApp = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview/i.test(ua);
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|TikTok|musical_ly|BytedanceWebview|trill|aweme|Snapchat|MicroMessenger/i.test(ua) || /instagram\.com|tiktok\.com|facebook\.com/i.test(document.referrer||'');
   var banner = document.getElementById('iab-banner');
   if(inApp && banner) banner.classList.add('show');
   // Download do Android: baixar.html reconstrói o APK no navegador.
