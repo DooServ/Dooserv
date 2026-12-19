@@ -24,12 +24,12 @@ ol{line-height:1.7;padding-left:22px}
 <div class="wrap">
   <div class="logo">D</div>
   <h1>Baixar o DooServ para Android</h1>
-  <p>Versão 1.1, arquivo leve (menos de 1 MB), com <strong>14 dias grátis</strong> para testar. O download começa sozinho; se não começar, toque no botão.</p>
+  <p>Versão 1.2, arquivo leve (menos de 1 MB), com <strong>14 dias grátis</strong> para testar. O download começa sozinho; se não começar, toque no botão.</p>
   <button class="btn" id="dl" type="button">Baixar o DooServ agora</button>
   <p id="status">Preparando o download…</p>
   <h2>Depois de baixar</h2>
   <ol>
-    <li>Abra o arquivo <strong>DooServ-1.1.apk</strong> nas notificações ou na pasta Downloads.</li>
+    <li>Abra o arquivo <strong>DooServ-1.2.apk</strong> nas notificações ou na pasta Downloads.</li>
     <li>Se o Android pedir permissão para instalar aplicativos vindos do navegador, toque em <strong>“Configurações”</strong>, ative <strong>“Permitir desta fonte”</strong>, volte e confirme. É uma vez só.</li>
     <li>Se aparecer aviso do Google Play Protect, toque em <strong>“Mais detalhes” → “Instalar mesmo assim”</strong> — esse aviso aparece para todo app instalado fora da Play Store, cuja versão está em preparação.</li>
   </ol>
@@ -43,7 +43,7 @@ ol{line-height:1.7;padding-left:22px}
   function baixar(){
     if(busy) return; busy=true;
     status.textContent='Baixando o DooServ…';
-    fetch('assets/DooServ-1.1.apk.txt').then(function(r){
+    fetch('assets/DooServ-1.2.apk.txt').then(function(r){
       if(!r.ok) throw new Error('http '+r.status);
       return r.text();
     }).then(function(b64){
@@ -53,10 +53,10 @@ ol{line-height:1.7;padding-left:22px}
       var blob=new Blob([bytes],{type:'application/vnd.android.package-archive'});
       var url=URL.createObjectURL(blob);
       var a=document.createElement('a');
-      a.href=url; a.download='DooServ-1.1.apk';
+      a.href=url; a.download='DooServ-1.2.apk';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){URL.revokeObjectURL(url);},60000);
-      status.textContent='Download iniciado! Abra o DooServ-1.1.apk nas notificações ou em Downloads para instalar.';
+      status.textContent='Download iniciado! Abra o DooServ-1.2.apk nas notificações ou em Downloads para instalar.';
       busy=false;
     }).catch(function(){
       status.textContent='Não consegui baixar por aqui. Toque de novo ou peça o app pelo WhatsApp abaixo.';
